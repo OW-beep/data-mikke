@@ -90,8 +90,8 @@ export const TOPICS: Topic[] = [
   {
     slug: "health",
     title: "健康・医療",
-    short: "医師・病院・平均寿命・生活習慣",
-    lead: "医師数や病院数、平均寿命、食塩・歩数などの生活習慣を扱うテーマです。都道府県の平均値どうしの関係は、個人の健康への影響を示すものではないことに注意して読みます。",
+    short: "平均寿命1位は岡山県・医師数は西高東低",
+    lead: "女性の平均寿命は岡山県88.29歳が1位、医師数は西高東低。医師数や病院数、平均寿命、食塩・歩数などの生活習慣を扱うテーマです。都道府県の平均値どうしの関係は、個人の健康への影響を示すものではないことに注意して読みます。",
     slugs: [
       "life-expectancy-more-doctors-does-not-mean-longer-life",
       "lifestyle-vs-life-expectancy-no-strong-link",
@@ -141,8 +141,8 @@ export const TOPICS: Topic[] = [
   {
     slug: "climate-geography",
     title: "気候・自然・地理",
-    short: "気温・日照・森林率・面積",
-    lead: "気温、日照時間、森林率、面積など、地域の自然条件にまつわるテーマです。気候と暮らしの指標の関係を、相関と外れ値の確認とあわせて見ます。",
+    short: "気温差13.5℃・日照時間は埼玉が1位",
+    lead: "沖縄県と北海道の年平均気温の差は13.5℃、年間日照時間の1位は埼玉県（2,366時間）で沖縄県は42位。気温、日照時間、森林率、面積など、地域の自然条件にまつわるテーマです。",
     slugs: [
       "temperature-okinawa-hokkaido-gap-13-degrees",
       "temperature-salt-park-homeownership-correlation",
@@ -154,8 +154,8 @@ export const TOPICS: Topic[] = [
   {
     slug: "reading-data",
     title: "都道府県データの読み方・分析",
-    short: "比較の注意点・相関・総合スコア",
-    lead: "都道府県の統計データを正しく比べるための考え方と、都道府県別ランキングの読み方、相関・総合スコア・クラスター分析など、当サイトの分析方法をまとめたテーマです。ランキングを読む前に、まずこちらをご覧ください。",
+    short: "東西37指標の比較・総合スコア・相関の読み方",
+    lead: "東西日本37指標の比較、総合スコア、クラスター分析など、都道府県の統計データを正しく比べる考え方をまとめたテーマです。相関と因果の違い、平均と中央値の使い分けも解説します。ランキングを読む前にどうぞ。",
     slugs: [
       "how-to-compare-prefecture-data",
       "what-i-learned-comparing-prefecture-data",

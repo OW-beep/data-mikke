@@ -6,6 +6,7 @@ export const populationRankingHowToRead: Article = {
   excerpt:
     "東京都が1位なのは当たり前として、そこから何を読み取るべきか。人口ランキングを「順位」だけで終わらせない読み方を整理しました。",
   publishedAt: "2026-06-22",
+  updatedAt: "2026-11-23",
   seoTitle: "都道府県の人口ランキングの読み方｜順位だけで終わらせない",
   faq: [
     { q: "人口ランキングは、どう読めばいいですか？", a: "順位だけで終わらせず、人口密度や年齢構成、増減もあわせて見ます。順位が近い県どうしは数字の差が小さく、順位の違いに大きな意味がないことがあるため、順位より値の差を見てください。" },
@@ -18,7 +19,7 @@ export const populationRankingHowToRead: Article = {
   featured: true,
   relatedDataset: "population",
   embedRanking: "population",
-  relatedArticles: ["how-to-compare-prefecture-data", "population-density-meaning", "lesson-to-my-past-self-just-ship-it"],
+  relatedArticles: ["how-to-compare-prefecture-data", "population-density-meaning", "population-density-ranking-all-47-prefectures-2020", "lesson-to-my-past-self-just-ship-it"],
   operatorNote: [
     "【行政の現場で】人口のような基礎的な統計ほど、1つの数字だけで判断することはほとんどなく、人口密度や年齢構成、産業構造などを組み合わせて背景を読み解くのが当たり前でした。人口ランキングを「見たつもり」にならないための視点を整理したのが、この記事です。",
     "【見せ方で変わった場面】人口（実数）と人口密度（面積あたり）のように、実数と割合・比率を区別して見ないと、誤解を招きます。ランキングや色分けの地図を見るときは、何を示した数字なのかを、必ず確認してください。",

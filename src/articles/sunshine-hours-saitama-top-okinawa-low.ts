@@ -6,6 +6,7 @@ export const sunshineHoursSaitamaTopOkinawaLow: Article = {
   excerpt:
     "年間日照時間ランキングの1位は埼玉県2,366時間。常夏のイメージが強い沖縄県は42位の1,760時間にとどまり、気温との相関係数もr=0.13とほぼ無関係でした。",
   publishedAt: "2026-07-24",
+  updatedAt: "2026-11-23",
   dataNote: "日照時間のデータは2014年のものです。その後、気象の状況は年によって変わります。最新の数字は、気象庁の統計で確認できます。",
   seoTitle: "日照時間ランキング｜1位は埼玉県2,366時間、沖縄県は42位",
   metaDescription:
@@ -16,7 +17,7 @@ export const sunshineHoursSaitamaTopOkinawaLow: Article = {
     b: "temperature",
     note: "右肩上がりの傾向がほとんど見られず、点がばらばらに散らばっているのが分かります。気温が高くても日照時間が長いとは限りません。"
   },
-  relatedArticles: ["temperature-okinawa-hokkaido-gap-13-degrees", "rice-per-capita-akita-hidden-number-one"],
+  relatedArticles: ["temperature-okinawa-hokkaido-gap-13-degrees", "onsen-count-hokkaido-nagano-niigata", "rice-per-capita-akita-hidden-number-one"],
   analysisNote: [
     "「年間日照時間」と「年平均気温」の相関係数は+0.13で、決定係数（r²）は約0.02です。つまり、一方の違いでもう一方の違いはほとんど説明できず、関係はほぼ見られません。",
     "どの県が相関に最も影響しているかを調べるため、1県ずつ除いて計算し直したところ、最も影響が大きかったのは沖縄県で、除くと相関係数は+0.13から+0.25に変わりました。1つの県の影響が大きく、結果は外れ値に左右されています。この県を別に扱うかどうかで、読み方が変わります。"

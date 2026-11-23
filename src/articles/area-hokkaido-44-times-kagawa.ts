@@ -6,6 +6,7 @@ export const areaHokkaido44TimesKagawa: Article = {
   excerpt:
     "都道府県の面積は北海道83,422km²から香川県1,877km²まで、実に44倍の開きがあります。ただし面積の大小は、県民所得や森林率とはほとんど連動していませんでした。",
   publishedAt: "2026-07-25",
+  updatedAt: "2026-11-23",
   faq: [
     { q: "日本で一番面積が広い都道府県は、どこですか？", a: "北海道で83,422km²です。2位の岩手県（15,274km²）の5倍以上、最も狭い香川県（1,877km²）の約44倍です。北海道1道だけで日本の国土の約22%を占めています。" },
     { q: "面積が一番狭い都道府県は、どこですか？", a: "香川県で1,877km²です。次いで大阪府（1,905km²）、東京都（2,200km²）の順に狭くなっています。" },
@@ -16,7 +17,7 @@ export const areaHokkaido44TimesKagawa: Article = {
     "都道府県の面積は北海道83,422km²から香川県1,877km²まで、実に44倍の開きがあります。ただし面積の大小は、県民所得や森林率とはほとんど連動していませんでした。",
   relatedDataset: "area",
   embedRanking: "area",
-  relatedArticles: ["population-density-meaning", "forest-rate-kochi-vs-osaka"],
+  relatedArticles: ["population-density-meaning", "population-density-ranking-all-47-prefectures-2020", "forest-rate-kochi-vs-osaka"],
   analysisNote: [
     "47都道府県の「面積」は、平均が8,042km²、中央値が6,098km²です。最高の北海道（83,422km²）は中央値の約13.68倍、最低の香川県（1,877km²）は中央値の約0.31倍にあたります。平均が中央値を上回っており、一部の県が平均を押し上げている分布です。",
     "人口規模の影響を受けにくい当サイトの他の約37指標と総当たりで比べると、関係が比較的強かったのは「電気代(月)」（相関係数+0.62）と「都市公園面積（人口1人当たり）」（相関係数+0.60）です。ただし、多数の指標から選んでいるため偶然の一致が含まれる可能性があり、相関は因果関係を意味しません。"
