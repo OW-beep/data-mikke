@@ -94,6 +94,7 @@ import { gasolinePriceRanking2026TaxCut } from "./gasoline-price-ranking-2026-ta
 import { femaleLifeExpectancyRankingOkayamaTop } from "./female-life-expectancy-ranking-okayama-top";
 import { bmiRankingNagasakiTopOsakaLowest } from "./bmi-ranking-nagasaki-top-osaka-lowest";
 import { nationalTreasureRankingTokyoTop } from "./national-treasure-ranking-tokyo-top";
+import { childrenRatioRankingOkinawaTop } from "./children-ratio-ranking-okinawa-top";
 import { convenienceStoreIncomeCorrelationNotArea } from "./convenience-store-income-correlation-not-area";
 import { densityIncomeRelation } from "./density-and-income-relation";
 import { electricityHouseholdSectorPrecision } from "./electricity-household-sector-more-precise-view";
@@ -212,7 +213,8 @@ export const ARTICLE_LIST: Article[] = [
   universityPerCapitaKyotoTop,
   femaleLifeExpectancyRankingOkayamaTop,
   bmiRankingNagasakiTopOsakaLowest,
-  nationalTreasureRankingTokyoTop
+  nationalTreasureRankingTokyoTop,
+  childrenRatioRankingOkinawaTop
 ].sort((a, b) => (a.publishedAt < b.publishedAt ? 1 : -1));
 
 export function getArticle(slug: string): Article | undefined {
