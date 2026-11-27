@@ -19,16 +19,53 @@ export async function generateMetadata({ params }: { params: { pref: string } })
   if (!prefecture) return {};
 
   // 検索結果のスニペットに「全国◯位」の具体的な数字を出して、クリックされやすくする（CTR改善）。
-  // 順位は、固定値（内閣府の県民経済計算・2022年度）の県民所得だけを使う。
-  // 人口・人口密度はsyncのたびに値が更新されるため、スニペットには入れない。
-  const rankedIncome = rankDescending(latestByArea(await loadDataset("income")));
-  const incomeIdx = rankedIncome.findIndex((p) => p.areaCode === prefecture.code);
-  const incomeText = incomeIdx === -1 ? "" : `1人当たり県民所得は全国${incomeIdx + 1}位（2022年度）。`;
+  // 見出しに使う指標は、物価トリビア（バナナ・りんご等）を除いた意味のある指標に限定する。
+  // generateMetadata はビルド時に実行されるので、動的な値を入れてもデプロイのたびに最新化される。
+  const headline = await Promise.all(
+    HEADLINE_IDS.map(async (id) => {
+      const ranked = rankDescending(latestByArea(await loadDataset(id)));
+      const idx = ranked.findIndex((p) => p.areaCode === prefecture.code);
+      if (idx === -1) return null;
+      const dataset = getDataset(id);
+      const point = ranked[idx];
+      return { id, title: dataset?.title ?? id, rank: idx + 1, value: point.value, year: point.year };
+    })
+  );
+  const valid = headline.filter((h): h is NonNullable<typeof h> => h !== null);
+  // 順位が良い（10位以内）指標を最大2つ、タイトル用に選ぶ
+  const top = valid
+    .filter((h) => h.rank <= 10)
+    .sort((a, b) => a.rank - b.rank)
+    .slice(0, 2);
+  const pop = valid.find((h) => h.id === "population");
 
-  return {
-    title: `${prefecture.name}の統計データ一覧｜人口・年収・物価・家賃を全国順位で比較`,
-    description: `${prefecture.name}の統計データを一覧で確認。${incomeText}物価・家賃・平均年収・人口・医療など全指標を、全国順位・出典・参照年つきで掲載しています。`
-  };
+  const topText = top.map((h) => `${h.title}全国${h.rank}位`).join("・");
+  const title = pop
+    ? `${prefecture.name}の統計｜人口${formatPopulation(pop.value)}・${topText}`
+    : `${prefecture.name}の統計データ一覧｜人口・年収・物価・家賃を全国順位で比較`;
+
+  const popText = pop
+    ? `人口${formatPopulation(pop.value)}（${pop.year}年・全国${pop.rank}位）、`
+    : "";
+  const description =
+    `${prefecture.name}の統計データ。${popText}` +
+    (top.length > 0 ? `${topText}など` : "") +
+    `78指標を全国順位・出典・参照年つきで掲載しています。`;
+
+  return { title, description };
+}
+
+// 見出しに使う指標（物価の品目別価格は除く）。順位は降順＝値が大きいほど1位。
+const HEADLINE_IDS = [
+  "population", "density", "area", "forest", "sunshine",
+  "income", "agingRatio", "childrenRatio", "salary", "minimumWage",
+  "lifeExpectancyFemale", "lifeExpectancyMale",
+] as const;
+
+function formatPopulation(value: number): string {
+  const man = value / 10000;
+  const rounded = Math.round(man * 10) / 10;
+  return `${rounded}万人`;
 }
 
 export default async function PrefecturePage({ params }: { params: { pref: string } }) {

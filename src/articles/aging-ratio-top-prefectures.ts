@@ -6,6 +6,7 @@ export const agingRatioTopPrefectures: Article = {
   excerpt:
     "高齢化率が全国で最も高いのは秋田県。一方、東京都は現時点では低い水準にとどまっています。この差が意味するものを整理しました。",
   publishedAt: "2026-07-02",
+  updatedAt: "2026-11-27",
   seoTitle: "高齢化率ランキング 都道府県別｜1位は秋田県、東京都はまだ低水準",
   metaDescription:
     "高齢化率が全国で最も高いのは秋田県。一方、東京都は現時点では低い水準にとどまっています。この差が意味するものを都道府県別データで整理しました。",
@@ -16,7 +17,8 @@ export const agingRatioTopPrefectures: Article = {
     "prefecture-livability-ranking-five-metrics",
     "life-expectancy-more-doctors-does-not-mean-longer-life",
     "lesson-to-my-past-self-just-ship-it",
-    "birthrate-smallest-gap-okinawa-tokyo"
+    "birthrate-smallest-gap-okinawa-tokyo",
+    "population-density-ranking-all-47-prefectures-2020"
   ],
   operatorNote: [
     "【見せ方で変わった場面】地域ごとの人口データを使って地域差を説明したとき、最初は人口や年齢構成をExcelの表にまとめて見せていました。数字自体は正確でしたが、地域名と数値が並んでいるだけでは、どこに特徴があるのかを直感的につかみにくく、説明する側が数値を読み上げない限り、資料を見ただけでは地域ごとの違いがなかなか伝わりませんでした。",
