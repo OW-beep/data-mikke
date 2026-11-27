@@ -30,6 +30,21 @@ export default function HomePage() {
 
       <OperatorStrip />
 
+      <h2 style={{ marginTop: 32 }}>新着記事</h2>
+      <div className="dm-article-row-list">
+        {latestArticles.map((a, i) => (
+          <div key={a.slug} className="dm-article-row">
+            {i === 0 && <span className="dm-article-row-badge dm-badge-new">NEW</span>}
+            <Link href={`/articles/${a.slug}`}>{a.title}</Link>
+          </div>
+        ))}
+      </div>
+      <div className="dm-back-link">
+        <Link href="/articles">解説記事をすべて見る →</Link>
+      </div>
+
+      <hr className="dm-divider" />
+
       <h2 style={{ marginTop: 32 }}>こんな悩み・疑問から探す</h2>
       <p className="dm-doc-updated" style={{ marginTop: 4 }}>
         数字そのものより「知りたいこと」から入りたい方へ。答えになる記事・ツールを案内します。
@@ -85,36 +100,19 @@ export default function HomePage() {
 
       <hr className="dm-divider" />
 
-      <div className="dm-grid" style={{ gridTemplateColumns: "1fr 1fr", gap: 32 }}>
-        <div>
-          <h2>新着記事</h2>
-          <div className="dm-article-row-list">
-            {latestArticles.map((a, i) => (
-              <div key={a.slug} className="dm-article-row">
-                {i === 0 && <span className="dm-article-row-badge dm-badge-new">NEW</span>}
-                <Link href={`/articles/${a.slug}`}>{a.title}</Link>
-              </div>
-            ))}
-          </div>
-          <div className="dm-back-link">
-            <Link href="/articles">解説記事をすべて見る →</Link>
-          </div>
+      <div>
+        <h2>おすすめ記事</h2>
+        <div className="dm-article-row-list">
+          {featuredArticles.map((a) => (
+            <div key={a.slug} className="dm-article-row">
+              <span className="dm-article-row-badge dm-badge-hot">PICK</span>
+              <Link href={`/articles/${a.slug}`}>{a.title}</Link>
+            </div>
+          ))}
         </div>
-
-        <div>
-          <h2>おすすめ記事</h2>
-          <div className="dm-article-row-list">
-            {featuredArticles.map((a) => (
-              <div key={a.slug} className="dm-article-row">
-                <span className="dm-article-row-badge dm-badge-hot">PICK</span>
-                <Link href={`/articles/${a.slug}`}>{a.title}</Link>
-              </div>
-            ))}
-          </div>
-          <p className="dm-doc-updated" style={{ marginTop: 8 }}>
-            ※ アクセス解析データではなく、当サイトが選んだおすすめ記事です。
-          </p>
-        </div>
+        <p className="dm-doc-updated" style={{ marginTop: 8 }}>
+          ※ アクセス解析データではなく、当サイトが選んだおすすめ記事です。
+        </p>
       </div>
 
       <hr className="dm-divider" />
