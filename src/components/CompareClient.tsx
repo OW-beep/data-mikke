@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { DatasetConfig } from "@/types/data";
 import { Prefecture } from "@/lib/prefectures";
@@ -34,6 +35,26 @@ export function CompareClient({
   const [prefB, setPrefB] = useState(prefectures.find((p) => p.slug === "osaka")?.code ?? prefectures[1]?.code);
   const [rows, setRows] = useState<Row[]>([]);
   const [loading, setLoading] = useState(false);
+
+  const searchParams = useSearchParams();
+
+  // ?a=tokyo&b=osaka のような深いリンク（都道府県ページからの「比べる」導線）に対応する。
+  // 初回レンダーは既定値（東京・大阪）のままにし、マウント後にパラメータを反映することで
+  // サーバー描画とクライアント描画の不一致を避ける。存在しないslugは無視する。
+  useEffect(() => {
+    const aSlug = searchParams.get("a");
+    const bSlug = searchParams.get("b");
+    if (aSlug) {
+      const p = prefectures.find((x) => x.slug === aSlug);
+      if (p) setPrefA(p.code);
+    }
+    if (bSlug) {
+      const p = prefectures.find((x) => x.slug === bSlug);
+      if (p) setPrefB(p.code);
+    }
+    // 初回のみ反映する
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const nameA = prefectures.find((p) => p.code === prefA)?.name ?? "-";
   const nameB = prefectures.find((p) => p.code === prefB)?.name ?? "-";

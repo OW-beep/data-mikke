@@ -145,6 +145,12 @@ export default async function PrefecturePage({ params }: { params: { pref: strin
     return { value: row.latest.value, benchmark: row.benchmark, rank: row.rank, year: row.latest.year };
   });
 
+  // 「比べる」導線：東京都・大阪府・愛知県を基準に、自県以外の2県への深いリンクを作る。
+  // /compare?a=<slug>&b=<slug> は CompareClient がマウント時に反映する。
+  const rivals = PREFECTURES.filter(
+    (p) => ["tokyo", "osaka", "aichi"].includes(p.slug) && p.slug !== prefecture.slug
+  ).slice(0, 2);
+
   return (
     <div>
       <p className="dm-eyebrow">都道府県ページ</p>
@@ -246,6 +252,26 @@ export default async function PrefecturePage({ params }: { params: { pref: strin
           ))}
         </section>
       )}
+
+      {/* 2つの県を比べる導線：検索→都道府県ページ→比較ツール */}
+      <section style={{ marginTop: 32 }}>
+        <h2>{prefecture.name}を他の県と比べる</h2>
+        <p>
+          数字だけでは決められないときは、2つの県を全指標で並べて比べられます。{prefecture.name}
+          とよく比べられる県へのリンクを用意しました。
+        </p>
+        <p>
+          {rivals.map((r, i) => (
+            <span key={r.slug}>
+              {i > 0 && "、"}
+              <Link href={`/compare?a=${prefecture.slug}&b=${r.slug}`}>
+                {prefecture.name}と{r.name}を比べる
+              </Link>
+            </span>
+          ))}
+          、<Link href="/compare">都道府県を比べる（自由に選ぶ） →</Link>
+        </p>
+      </section>
 
       {categories.map((category) => (
         <div key={category} style={{ marginTop: 32 }}>

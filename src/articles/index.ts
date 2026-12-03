@@ -96,6 +96,8 @@ import { bmiRankingNagasakiTopOsakaLowest } from "./bmi-ranking-nagasaki-top-osa
 import { nationalTreasureRankingTokyoTop } from "./national-treasure-ranking-tokyo-top";
 import { childrenRatioRankingOkinawaTop } from "./children-ratio-ranking-okinawa-top";
 import { riceHarvestRankingNiigataTop } from "./rice-harvest-ranking-niigata-top";
+import { furusatoNozeiDonationRanking2025 } from "./furusato-nozei-donation-ranking-2025";
+import { census2025PopulationRanking } from "./census-2025-population-ranking";
 import { convenienceStoreIncomeCorrelationNotArea } from "./convenience-store-income-correlation-not-area";
 import { densityIncomeRelation } from "./density-and-income-relation";
 import { electricityHouseholdSectorPrecision } from "./electricity-household-sector-more-precise-view";
@@ -216,7 +218,9 @@ export const ARTICLE_LIST: Article[] = [
   bmiRankingNagasakiTopOsakaLowest,
   nationalTreasureRankingTokyoTop,
   childrenRatioRankingOkinawaTop,
-  riceHarvestRankingNiigataTop
+  riceHarvestRankingNiigataTop,
+  furusatoNozeiDonationRanking2025,
+  census2025PopulationRanking
 ].sort((a, b) => (a.publishedAt < b.publishedAt ? 1 : -1));
 
 export function getArticle(slug: string): Article | undefined {

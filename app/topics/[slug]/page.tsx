@@ -43,6 +43,13 @@ export default function TopicPage({ params }: { params: { slug: string } }) {
         ))}
       </div>
 
+      <h2 style={{ marginTop: 40 }}>都道府県を比べる</h2>
+      <p>
+        <Link href="/compare">2つの都道府県を比べる →</Link>
+        {" ・ "}
+        <Link href="/map">地図から探す →</Link>
+      </p>
+
       <h2 style={{ marginTop: 40 }}>ほかのテーマ</h2>
       <p>
         {others.map((t, i) => (
