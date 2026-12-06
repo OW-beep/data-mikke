@@ -52,7 +52,8 @@ export async function generateMetadata({ params }: { params: { pref: string } })
     (top.length > 0 ? `${topText}など` : "") +
     `78指標を全国順位・出典・参照年つきで掲載しています。`;
 
-  return { title, description };
+  // OGPもページ固有にする（未指定だとサイト共通のタイトル・説明が共有時に出る）。
+  return { title, description, openGraph: { title, description } };
 }
 
 // 見出しに使う指標（物価の品目別価格は除く）。順位は降順＝値が大きいほど1位。
@@ -107,13 +108,24 @@ export default async function PrefecturePage({ params }: { params: { pref: strin
   // ただし生活費指数は「値が小さいほど物価が安い＝良い」指標で、降順ランキングの順位をそのまま
   // 強み・弱みとして語ると逆の意味になってしまうため、この一文の対象からは除外し、
   // 専用の物価サマリー（下部）で安い順の順位を示す。
+  // リード文の「最も高い/低い順位」は、物価の品目別価格と当サイト独自の合成指数を除いた
+  // 意味のある指標から選ぶ（タイトルの見出し選びと同じ考え方）。品目別価格が1位だと
+  // 「バナナ小売価格全国1位」のような冒頭文になり、統計ページとしての第一印象と
+  // 検索スニペットを損なうため。costIndexは従来どおり除外。
+  const LEDE_EXCLUDE_IDS = new Set([
+    "bananaPrice", "applePrice", "onionPrice", "cabbagePrice", "eggPrice",
+    "milkPrice", "porkPrice", "beefPrice", "ricePrice", "ramenPrice",
+    "coffeePrice", "breadPrice", "barberFee", "cleaningFee",
+    "livability", "urbanityIndex", "monozukuriIndex", "healthScore"
+  ]);
   const rankedRows = rows.filter(
     (r) => r.rank !== null && r.latest !== undefined && r.dataset.id !== "costIndex"
   );
+  const ledeRows = rankedRows.filter((r) => !LEDE_EXCLUDE_IDS.has(r.dataset.id));
   const bestRow =
-    rankedRows.length > 0 ? rankedRows.reduce((a, b) => (a.rank! < b.rank! ? a : b)) : null;
+    ledeRows.length > 0 ? ledeRows.reduce((a, b) => (a.rank! < b.rank! ? a : b)) : null;
   const worstRow =
-    rankedRows.length > 0 ? rankedRows.reduce((a, b) => (a.rank! > b.rank! ? a : b)) : null;
+    ledeRows.length > 0 ? ledeRows.reduce((a, b) => (a.rank! > b.rank! ? a : b)) : null;
 
   const categories = Array.from(new Set(DATASET_LIST.map((d) => d.category)));
 
@@ -145,6 +157,12 @@ export default async function PrefecturePage({ params }: { params: { pref: strin
     return { value: row.latest.value, benchmark: row.benchmark, rank: row.rank, year: row.latest.year };
   });
 
+  // この県の「強み・弱み」の一覧。リード文で挙げた最上位・最下位だけでなく、
+  // 上位5指標と下位3指標を値・年・全国中央値つきで並べる。品目別価格と独自指数は
+  // リード文と同じ除外条件で除く。順位は47都道府県中の順位。
+  const topRows = [...ledeRows].sort((a, b) => a.rank! - b.rank!).slice(0, 5);
+  const bottomRows = [...ledeRows].sort((a, b) => b.rank! - a.rank!).slice(0, 3);
+
   // 「比べる」導線：東京都・大阪府・愛知県を基準に、自県以外の2県への深いリンクを作る。
   // /compare?a=<slug>&b=<slug> は CompareClient がマウント時に反映する。
   const rivals = PREFECTURES.filter(
@@ -154,11 +172,11 @@ export default async function PrefecturePage({ params }: { params: { pref: strin
   return (
     <div>
       <p className="dm-eyebrow">都道府県ページ</p>
-      <h1>{prefecture.name}</h1>
+      <h1>{prefecture.name}の統計データ</h1>
 
       {bestRow && worstRow && bestRow.dataset.id !== worstRow.dataset.id && (
         <p className="dm-lede">
-          当サイトが掲載する{rankedRows.length}指標の中で、{prefecture.name}
+          当サイトが掲載する{rankedRows.length}指標のうち、物価の品目別価格や当サイト独自の指数を除いた主要な指標で見ると、{prefecture.name}
           が全国で最も高い順位にあるのは「{bestRow.dataset.title}」（全国{bestRow.rank!}位）、
           逆に最も低い順位にあるのは「{worstRow.dataset.title}」（全国{worstRow.rank!}位）です。
         </p>
@@ -226,6 +244,92 @@ export default async function PrefecturePage({ params }: { params: { pref: strin
             <Link href="/ranking/costIndex">物価が安い県ランキング</Link>で全国の並びを確認できます。
           </p>
         </>
+      )}
+
+      {topRows.length > 0 && (
+        <section style={{ marginTop: 32 }}>
+          <h2>{prefecture.name}の全国順位 — 上位の指標と下位の指標</h2>
+          <p>
+            掲載している{rankedRows.length}指標のうち、物価の品目別価格や当サイト独自の指数を除いた主要な指標で、
+            {prefecture.name}が全国で上位にある指標と、下位にある指標です。順位は47都道府県中の順位で、
+            中央値は47都道府県の中央値です。
+          </p>
+          <h3 style={{ marginTop: 16 }}>全国で上位の指標</h3>
+          <table className="dm-table" style={{ marginTop: 12 }}>
+            <thead>
+              <tr>
+                <th>指標</th>
+                <th className="dm-num">値</th>
+                <th className="dm-num" style={{ width: 70 }}>年</th>
+                <th className="dm-num" style={{ width: 90 }}>全国順位</th>
+                <th className="dm-num">全国中央値</th>
+              </tr>
+            </thead>
+            <tbody>
+              {topRows.map((r) => (
+                <tr key={r.dataset.id}>
+                  <td>
+                    <Link href={`/dashboard/${r.dataset.id}`}>{r.dataset.title}</Link>
+                  </td>
+                  <td className="dm-num dm-mono">
+                    {r.latest ? `${r.latest.value.toLocaleString()} ${r.dataset.unit}` : "データなし"}
+                  </td>
+                  <td className="dm-num dm-mono" style={{ color: "var(--dm-muted)" }}>
+                    {r.latest?.year ?? "-"}
+                  </td>
+                  <td className="dm-num dm-mono" style={{ color: "var(--dm-muted)" }}>
+                    {r.rank ? `${r.rank}位 / 47` : "-"}
+                  </td>
+                  <td className="dm-num dm-mono" style={{ color: "var(--dm-muted)" }}>
+                    {r.benchmark !== null ? `${Math.round(r.benchmark * 100) / 100} ${r.dataset.unit}` : "-"}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {bottomRows.length > 0 && topRows[0].dataset.id !== bottomRows[0].dataset.id && (
+            <>
+              <h3 style={{ marginTop: 24 }}>全国で下位の指標</h3>
+              <table className="dm-table" style={{ marginTop: 12 }}>
+                <thead>
+                  <tr>
+                    <th>指標</th>
+                    <th className="dm-num">値</th>
+                    <th className="dm-num" style={{ width: 70 }}>年</th>
+                    <th className="dm-num" style={{ width: 90 }}>全国順位</th>
+                    <th className="dm-num">全国中央値</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {bottomRows.map((r) => (
+                    <tr key={r.dataset.id}>
+                      <td>
+                        <Link href={`/dashboard/${r.dataset.id}`}>{r.dataset.title}</Link>
+                      </td>
+                      <td className="dm-num dm-mono">
+                        {r.latest ? `${r.latest.value.toLocaleString()} ${r.dataset.unit}` : "データなし"}
+                      </td>
+                      <td className="dm-num dm-mono" style={{ color: "var(--dm-muted)" }}>
+                        {r.latest?.year ?? "-"}
+                      </td>
+                      <td className="dm-num dm-mono" style={{ color: "var(--dm-muted)" }}>
+                        {r.rank ? `${r.rank}位 / 47` : "-"}
+                      </td>
+                      <td className="dm-num dm-mono" style={{ color: "var(--dm-muted)" }}>
+                        {r.benchmark !== null ? `${Math.round(r.benchmark * 100) / 100} ${r.dataset.unit}` : "-"}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </>
+          )}
+          <p className="dm-doc-updated" style={{ marginTop: 8 }}>
+            ※ 順位は値が大きいほど1位で、「上位」が良い・悪いを意味するものではありません。犯罪発生率のように、値が小さいほうが望ましい指標も含まれます。
+            生活費指数のように「値が小さいほど良い」指標は、この一覧の対象から除いています。
+            全指標の一覧は、下のカテゴリ別の一覧表で確認できます。
+          </p>
+        </section>
       )}
 
       {guide.length > 0 && (

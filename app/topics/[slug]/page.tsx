@@ -10,10 +10,10 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { slug: string } }) {
   const topic = TOPICS.find((t) => t.slug === params.slug);
   if (!topic) return {};
-  return {
-    title: `${topic.title}｜${topic.short}`,
-    description: `${topic.lead}`.slice(0, 155)
-  };
+  const title = `${topic.title}｜${topic.short}`;
+  const description = `${topic.lead}`.slice(0, 155);
+  // OGPもページ固有にする（未指定だとサイト共通のタイトル・説明が共有時に出る）。
+  return { title, description, openGraph: { title, description } };
 }
 
 export default function TopicPage({ params }: { params: { slug: string } }) {
@@ -29,6 +29,16 @@ export default function TopicPage({ params }: { params: { slug: string } }) {
       </p>
       <h1>{topic!.title}</h1>
       <p className="dm-lede">{topic!.lead}</p>
+      {topic!.findings && topic!.findings.length > 0 && (
+        <>
+          <h2 style={{ marginTop: 24 }}>このテーマで分かったこと</h2>
+          <ul>
+            {topic!.findings.map((f, i) => (
+              <li key={i}>{f}</li>
+            ))}
+          </ul>
+        </>
+      )}
       <p className="dm-article-meta">{articles.length}本の記事 ／ {SITE.name}</p>
 
       <div className="dm-article-list">

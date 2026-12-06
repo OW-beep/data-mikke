@@ -66,8 +66,20 @@ export function buildClassNameMap(json: any, classId: string): Map<string, strin
  *
  * "総数"に一致する名前が見つからない分類軸は、classes[0]（先頭の選択肢）を採用する。
  * e-Statの表は多くの場合、先頭に「総数」相当の代表値を置く慣習があるため。
+ *
+ * ただし、1つの表に「件数」と「率」のような別系列が同居する場合、先頭選択では
+ * 間違った系列を拾ってしまう（離婚表 0003411861 で件数が選ばれた事故あり）。
+ * そういう表のProviderは、任意の pickClass コールバックで軸ごとに選ぶ
+ * 分類名を指定する。コールバックが名前を返した軸はその分類を採用し、
+ * 返した名前が存在しない場合は例外を投げて黙って誤系列を採用しない。
+ * コールバックが undefined を返した軸は、従来どおりの既定動作になる。
+ * pickClass を指定しない呼び出し元の挙動は従来と同一。
  */
-export function buildTotalFilters(json: any, areaClassId: string): Record<string, string> {
+export function buildTotalFilters(
+  json: any,
+  areaClassId: string,
+  pickClass?: (axisId: string, classNames: string[]) => string | undefined
+): Record<string, string> {
   const classObjRaw = json?.GET_STATS_DATA?.STATISTICAL_DATA?.CLASS_INF?.CLASS_OBJ;
   const classObjList: any[] = Array.isArray(classObjRaw) ? classObjRaw : classObjRaw ? [classObjRaw] : [];
 
@@ -81,8 +93,20 @@ export function buildTotalFilters(json: any, areaClassId: string): Record<string
     // 選択肢が1つしか無い分類（＝実質フィルタ不要）はスキップ
     if (classes.length <= 1) continue;
 
-    const totalClass =
-      classes.find((c) => ["総数", "計", "合計"].includes(String(c?.["@name"]))) ?? classes[0];
+    const classNames = classes.map((c) => String(c?.["@name"] ?? ""));
+    const pickedName = pickClass?.(id, classNames);
+    let totalClass;
+    if (pickedName !== undefined) {
+      totalClass = classes.find((c) => String(c?.["@name"]) === pickedName);
+      if (!totalClass) {
+        throw new Error(
+          `[buildTotalFilters] 分類軸 "${id}" に指定された選択肢 "${pickedName}" が見つかりません（選択肢: ${classNames.join(" / ")}）`
+        );
+      }
+    } else {
+      totalClass =
+        classes.find((c) => ["総数", "計", "合計"].includes(String(c?.["@name"]))) ?? classes[0];
+    }
     if (totalClass) {
       filters[id] = String(totalClass["@code"]);
     }
