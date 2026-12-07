@@ -158,6 +158,11 @@ export default async function AnalysisPage() {
       <p className="dm-doc-updated">
         ※ n=47（都道府県数）と少ないため、外れ値1つで相関係数が大きく動くことがあります。相関は因果関係を意味しません。都道府県単位の集計データから個人単位の関係を推測すること（生態学的誤謬）にも注意してください。
       </p>
+      <p className="dm-back-link">
+        好きな2つの指標の組み合わせを自分で試したいときは、
+        <Link href="/tools/correlation">相関ツール</Link>
+        で散布図と相関係数をその場で計算できます。
+      </p>
 
       <h2 style={{ marginTop: 40 }}>変動係数（都道府県間のばらつきが大きい指標）</h2>
       <p>

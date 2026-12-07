@@ -4,7 +4,7 @@ import { DATASET_LIST, getDataset } from "@/datasets";
 import { loadDataset, latestByArea, seriesForArea, rankDescending } from "@/lib/loadData";
 import { PREFECTURES, findPrefectureBySlug } from "@/lib/prefectures";
 import { COMPOSITE_METRICS, compositeComment } from "@/lib/composite";
-import { median } from "@/lib/stats";
+import { median, mean, standardDeviation, deviationValue } from "@/lib/stats";
 import { buildPrefectureGuide, type GuideDatum } from "@/lib/prefectureGuide";
 import { TrendChart } from "@/components/TrendChart";
 import { searchRakutenItems } from "@/lib/rakuten";
@@ -83,11 +83,22 @@ export default async function PrefecturePage({ params }: { params: { pref: strin
       const ranked = rankDescending(latestAll);
       const rank = ranked.findIndex((p) => p.areaCode === prefecture.code);
       const benchmark = median(latestAll.map((p) => p.value));
-      const series =
-        dataset.chart === "line"
-          ? seriesForArea(points, prefecture.code).map((p) => ({ year: p.year, value: p.value }))
-          : [];
-      return { dataset, latest, benchmark, rank: rank === -1 ? null : rank + 1, series };
+      // 偏差値（平均50・標準偏差10）。単位や桁数が違う指標同士でも、
+      // 「全国平均からどれだけ離れているか」を同じ物差しで比べられる。
+      // 値の大きさだけを表し、大きいことが良い・悪いを意味しない。
+      const values = latestAll.map((p) => p.value);
+      const m = mean(values);
+      const sd = standardDeviation(values);
+      const deviation =
+        latest && m !== null && sd !== null ? deviationValue(latest.value, m, sd) : null;
+      // 推移グラフは、複数年分のデータがある指標すべてに付ける。
+      // 従来は chart==="line" の7指標だけだったが、コンビニエンスストア数と県民所得にも複数年分がある。
+      const allSeries = seriesForArea(points, prefecture.code).map((p) => ({
+        year: p.year,
+        value: p.value
+      }));
+      const series = allSeries.length > 1 ? allSeries : [];
+      return { dataset, latest, benchmark, rank: rank === -1 ? null : rank + 1, series, deviation };
     })
   );
 
@@ -263,6 +274,7 @@ export default async function PrefecturePage({ params }: { params: { pref: strin
                 <th className="dm-num" style={{ width: 70 }}>年</th>
                 <th className="dm-num" style={{ width: 90 }}>全国順位</th>
                 <th className="dm-num">全国中央値</th>
+                <th className="dm-num" style={{ width: 80 }}>偏差値</th>
               </tr>
             </thead>
             <tbody>
@@ -283,6 +295,9 @@ export default async function PrefecturePage({ params }: { params: { pref: strin
                   <td className="dm-num dm-mono" style={{ color: "var(--dm-muted)" }}>
                     {r.benchmark !== null ? `${Math.round(r.benchmark * 100) / 100} ${r.dataset.unit}` : "-"}
                   </td>
+                  <td className="dm-num dm-mono" style={{ color: "var(--dm-muted)" }}>
+                    {r.deviation !== null ? r.deviation.toFixed(1) : "-"}
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -298,6 +313,7 @@ export default async function PrefecturePage({ params }: { params: { pref: strin
                     <th className="dm-num" style={{ width: 70 }}>年</th>
                     <th className="dm-num" style={{ width: 90 }}>全国順位</th>
                     <th className="dm-num">全国中央値</th>
+                    <th className="dm-num" style={{ width: 80 }}>偏差値</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -318,6 +334,9 @@ export default async function PrefecturePage({ params }: { params: { pref: strin
                       <td className="dm-num dm-mono" style={{ color: "var(--dm-muted)" }}>
                         {r.benchmark !== null ? `${Math.round(r.benchmark * 100) / 100} ${r.dataset.unit}` : "-"}
                       </td>
+                      <td className="dm-num dm-mono" style={{ color: "var(--dm-muted)" }}>
+                        {r.deviation !== null ? r.deviation.toFixed(1) : "-"}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -327,6 +346,7 @@ export default async function PrefecturePage({ params }: { params: { pref: strin
           <p className="dm-doc-updated" style={{ marginTop: 8 }}>
             ※ 順位は値が大きいほど1位で、「上位」が良い・悪いを意味するものではありません。犯罪発生率のように、値が小さいほうが望ましい指標も含まれます。
             生活費指数のように「値が小さいほど良い」指標は、この一覧の対象から除いています。
+            偏差値は平均50・標準偏差10で、値の大きさだけを表します。大きいことが良い・悪いを意味するものではありません。
             全指標の一覧は、下のカテゴリ別の一覧表で確認できます。
           </p>
         </section>
@@ -391,12 +411,15 @@ export default async function PrefecturePage({ params }: { params: { pref: strin
                 <th className="dm-num" style={{ width: 90 }}>
                   全国順位
                 </th>
+                <th className="dm-num" style={{ width: 80 }}>
+                  偏差値
+                </th>
               </tr>
             </thead>
             <tbody>
               {rows
                 .filter((r) => r.dataset.category === category)
-                .map(({ dataset, latest, rank }) => (
+                .map(({ dataset, latest, rank, deviation }) => (
                   <tr key={dataset.id}>
                     <td>
                       <Link href={`/dashboard/${dataset.id}`}>{dataset.title}</Link>
@@ -410,6 +433,9 @@ export default async function PrefecturePage({ params }: { params: { pref: strin
                     <td className="dm-num dm-mono" style={{ color: "var(--dm-muted)" }}>
                       {rank ? `${rank}位 / 47` : "-"}
                     </td>
+                    <td className="dm-num dm-mono" style={{ color: "var(--dm-muted)" }}>
+                      {deviation !== null ? deviation.toFixed(1) : "-"}
+                    </td>
                   </tr>
                 ))}
             </tbody>
@@ -417,12 +443,15 @@ export default async function PrefecturePage({ params }: { params: { pref: strin
         </div>
       ))}
 
-      {rows.some((r) => r.dataset.chart === "line" && r.series.length > 0) && (
+      {rows.some((r) => r.series.length > 1) && (
         <div style={{ marginTop: 40 }}>
           <h2>推移グラフ</h2>
+          <p>
+            複数年分のデータがある指標だけを表示しています。1年分しかない指標には推移グラフはありません。
+          </p>
           <div className="dm-chart-grid">
             {rows
-              .filter((r) => r.dataset.chart === "line" && r.series.length > 0)
+              .filter((r) => r.series.length > 1)
               .map(({ dataset, series }) => (
                 <div key={dataset.id} className="dm-chart-card">
                   <h3>{dataset.title}</h3>

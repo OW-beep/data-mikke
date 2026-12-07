@@ -39,6 +39,32 @@ export function coefficientOfVariation(values: number[]): number | null {
   return Math.sqrt(variance) / Math.abs(mean);
 }
 
+/** 平均値 */
+export function mean(values: number[]): number | null {
+  if (values.length === 0) return null;
+  return values.reduce((s, v) => s + v, 0) / values.length;
+}
+
+/** 標準偏差（母集団標準偏差。変動係数と同じ定義で、平均からのばらつきを測る） */
+export function standardDeviation(values: number[]): number | null {
+  const n = values.length;
+  if (n < 2) return null;
+  const m = mean(values);
+  if (m === null) return null;
+  const variance = values.reduce((s, v) => s + (v - m) ** 2, 0) / n;
+  return Math.sqrt(variance);
+}
+
+/**
+ * 偏差値（平均50・標準偏差10）。単位や桁数が違う指標同士でも、
+ * 「全国平均からどれだけ離れているか」を同じ物差しで比べられる。
+ * 値の大きさだけを表し、大きいことが良い・悪いを意味しない。
+ */
+export function deviationValue(value: number, meanValue: number, sd: number): number | null {
+  if (sd === 0) return null;
+  return 50 + (10 * (value - meanValue)) / sd;
+}
+
 /** 相関係数の強さを大まかに言葉で表す（あくまで目安） */
 export function describeCorrelationStrength(r: number): string {
   const abs = Math.abs(r);

@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE.url}/feature/tourism-culture`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE.url}/updates`, changeFrequency: "weekly", priority: 0.5 },
     { url: `${SITE.url}/compare`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${SITE.url}/tools/correlation`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE.url}/map`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE.url}/map-3d`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE.url}/articles`, changeFrequency: "weekly", priority: 0.7 },

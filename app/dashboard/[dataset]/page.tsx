@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDataset, DATASET_LIST } from "@/datasets";
 import { loadDataset, latestByArea, rankDescending, seriesForArea } from "@/lib/loadData";
-import { TrendChart } from "@/components/TrendChart";
+import { TrendExplorer } from "@/components/TrendExplorer";
 import { RankingBarChart } from "@/components/RankingBarChart";
 import { findPrefectureByCode } from "@/lib/prefectures";
 import { buildRankingInsight } from "@/lib/stats";
@@ -36,8 +36,22 @@ export default async function DashboardPage({ params }: { params: { dataset: str
 
   const total = latest.reduce((sum, p) => sum + p.value, 0);
   const topArea = ranked[0];
-  const trend = topArea ? seriesForArea(points, topArea.areaCode) : [];
   const insight = buildRankingInsight(ranked, dataset.unit);
+
+  // 推移グラフ：複数年分のデータがある指標だけに付ける。
+  // 1年分しかない指標は推移が存在しないため、グラフを作らず、その旨を明記する。
+  const years = new Set(points.map((p) => p.year));
+  const hasTrend = years.size > 1;
+  const latestYear = points.length > 0 ? Math.max(...points.map((p) => p.year)) : null;
+  const seriesByArea = Array.from(
+    new Map(points.map((p) => [p.areaCode, p.areaName])).entries()
+  )
+    .map(([areaCode, areaName]) => ({
+      areaCode,
+      areaName,
+      series: seriesForArea(points, areaCode).map((p) => ({ year: p.year, value: p.value }))
+    }))
+    .filter((a) => a.series.length > 1);
 
   return (
     <div>
@@ -67,8 +81,11 @@ export default async function DashboardPage({ params }: { params: { dataset: str
 
       {dataset.chart === "line" ? (
         <>
-          <h2>推移（{topArea?.areaName ?? "-"}）</h2>
-          <TrendChart data={trend} unit={dataset.unit} />
+          <h2>推移</h2>
+          <p>
+            都道府県を選ぶと、その県の推移が見られます。全国1位の県だけでなく、自分の県がどう変わってきたかを知りたい人のためのグラフです。
+          </p>
+          <TrendExplorer data={seriesByArea} unit={dataset.unit} defaultAreaCode={topArea?.areaCode} />
         </>
       ) : (
         <>
@@ -77,6 +94,20 @@ export default async function DashboardPage({ params }: { params: { dataset: str
             data={ranked.slice(0, 10).map((p) => ({ areaName: p.areaName, value: p.value }))}
             unit={dataset.unit}
           />
+          {hasTrend ? (
+            <>
+              <h2 style={{ marginTop: 40 }}>推移</h2>
+              <p>
+                都道府県を選ぶと、その県の推移が見られます。全国1位の県だけでなく、自分の県がどう変わってきたかを知りたい人のためのグラフです。
+              </p>
+              <TrendExplorer data={seriesByArea} unit={dataset.unit} defaultAreaCode={topArea?.areaCode} />
+            </>
+          ) : (
+            <p className="dm-doc-updated" style={{ marginTop: 16 }}>
+              この指標は{latestYear}年のみのデータのため、推移グラフはありません。出典: {dataset.source}（
+              {dataset.frequency}）。
+            </p>
+          )}
         </>
       )}
 
