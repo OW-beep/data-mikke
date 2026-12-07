@@ -134,6 +134,7 @@ export const TOPICS: Topic[] = [
       "salt-intake-tohoku-concentration",
       "steps-income-urbanization-link",
       "health-score-explained",
+      "care-certification-rate-vs-life-expectancy",
       "relocation-children-medical-access-checklist"
     ]
   },
@@ -205,8 +206,8 @@ export const TOPICS: Topic[] = [
   {
     slug: "reading-data",
     title: "都道府県データの読み方・分析",
-    short: "東西37指標の比較・総合スコア・相関の読み方",
-    lead: "東西日本37指標の比較、総合スコア、クラスター分析など、都道府県の統計データを正しく比べる考え方をまとめたテーマです。相関と因果の違い、平均と中央値の使い分けも解説します。ランキングを読む前にどうぞ。",
+    short: "平均・中央値・相関の読み方とランキングの落とし穴",
+    lead: "都道府県のランキングは、そのまま信じると読み違えます。平均と中央値の使い分け、相関と因果の違い、人口・面積あたりへの直し方など、統計データを正しく比べるための考え方を、東西日本37指標の比較や総合スコア、クラスター分析の実例とともにまとめました。ランキングを読む前にどうぞ。",
     findings: [
       "東日本と西日本を37指標で比べると、差が大きいのは電気代・気温・医師数・塩分で、牛肉・豚肉の価格には差がありません。",
       "図書館数と大学数の相関係数は0.925ですが、人口を調整するとほぼゼロになります。",
