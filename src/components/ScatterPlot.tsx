@@ -39,7 +39,7 @@ export function ScatterPlot({ data, xLabel, yLabel }: ScatterPlotProps) {
           width={70}
           label={{ value: yLabel, angle: -90, position: "insideLeft", fill: "var(--dm-ink-soft)", fontSize: 12 }}
         />
-        <ZAxis range={[60, 60]} />
+        <ZAxis range={[140, 140]} />
         <Tooltip
           cursor={{ strokeDasharray: "3 3" }}
           formatter={(value: number, name: string) => [value.toLocaleString(), name]}
@@ -68,7 +68,12 @@ export function ScatterPlot({ data, xLabel, yLabel }: ScatterPlotProps) {
             );
           }}
         />
-        <Scatter data={data} fill="var(--dm-teal)" fillOpacity={0.75} />
+        <Scatter
+          data={data}
+          fill="var(--dm-teal)"
+          fillOpacity={0.75}
+          activeShape={{ r: 10, fill: "var(--dm-teal)", fillOpacity: 1 }}
+        />
       </ScatterChart>
     </ResponsiveContainer>
   );
