@@ -6,6 +6,7 @@ export const saltIntakeTohokuConcentration: Article = {
   excerpt:
     "食塩摂取量が多い上位8県のうち4県が東北。気温や米の生産量との相関も見られますが、北海道という明確な例外があり、単純な話では済みませんでした。",
   publishedAt: "2026-09-23",
+  updatedAt: "2026-12-10",
   seoTitle: "塩分摂取量ランキング 都道府県別｜1位は秋田県10.8g、東北に集中",
   metaDescription:
     "都道府県別の食塩摂取量（令和6年国民健康・栄養調査）。1位秋田県10.8g/日、2位山梨県10.7g、3位宮城県10.6g、最少は沖縄県8.6g。北海道だけ例外になる理由も解説。",
@@ -13,7 +14,8 @@ export const saltIntakeTohokuConcentration: Article = {
   relatedArticles: [
     "temperature-salt-park-homeownership-correlation",
     "vegetable-price-and-intake",
-    "health-score-explained"
+    "health-score-explained",
+    "care-certification-rate-vs-life-expectancy"
   ],
   analysisNote: [
     "47都道府県の「食塩摂取量」は、平均が9.73g/日、中央値が9.7g/日です。最高の秋田県（10.8g/日）は中央値の約1.11倍、最低の沖縄県（8.6g/日）は中央値の約0.89倍にあたります。平均と中央値が近く、極端に偏った分布ではありません。",

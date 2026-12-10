@@ -6,7 +6,7 @@ title: "「県民所得ランキング」は給料のランキングではない
 excerpt:
 "1人当たり県民所得のランキングを見て「この県は給料が高い」と早合点する前に知っておきたい、指標の中身の話です。",
 publishedAt: "2026-06-24",
-updatedAt: "2026-12-06",
+updatedAt: "2026-12-10",
 dataNote:
 "出典：内閣府「県民経済計算」2023年度（令和5年度）「1人当たり県民所得」（2026年11月5日公表）。2023年度の公表にあわせて2022年度以前の計数も遡及改定されており、以前の公表値（2022年度の東京都5,214千円など）と今の値は直接比べられません。2022年度の値は改定後の値（東京都6,060千円）を使っています。",
 seoTitle: "県民所得ランキング 2023年度｜1位は東京都6,368千円、最下位は沖縄県2,315千円",
@@ -19,7 +19,8 @@ relatedArticles: [
 "population-density-correlates-income-crime-homeownership",
 "savings-income-gap-aichi-beats-tokyo",
 "manufacturing-three-ways-tokyo-aichi-yamaguchi",
-"salary-vs-income-nara-commuter-effect"
+"salary-vs-income-nara-commuter-effect",
+"how-to-compare-prefecture-data"
 ],
 analysisNote: [
 "47都道府県の「県民所得」は、平均が3,250千円、中央値が3,216千円です。最高の東京都（6,368千円）は中央値の約1.98倍、最低の沖縄県（2,315千円）は中央値の約0.72倍にあたります。平均と中央値が近く、極端に偏った分布ではありません。",

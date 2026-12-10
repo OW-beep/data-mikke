@@ -256,6 +256,42 @@ export default async function ArticlePage({ params }: { params: { slug: string }
         <StaticRankFigure title={relatedDataset.title} unit={relatedDataset.unit} rows={figureRows} />
       )}
 
+      {article.table && (
+        <div style={{ marginTop: 32 }}>
+          <h2>{article.table.title}</h2>
+          <details className="dm-ranking-details">
+            <summary>
+              {article.table.rows.length === 47 ? "47都道府県すべてを表で見る" : "表で見る"}
+            </summary>
+            <table className="dm-table">
+              <thead>
+                <tr>
+                  {article.table.columns.map((col, i) => (
+                    <th key={i} className={i === 0 ? undefined : "dm-num"}>
+                      {col}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {article.table.rows.map((row, i) => {
+                  const pref = PREFECTURES.find((p) => p.name === row[0]);
+                  return (
+                    <tr key={i}>
+                      {row.map((cell, j) => (
+                        <td key={j} className={j === 0 ? undefined : "dm-num dm-mono"}>
+                          {j === 0 && pref ? <Link href={`/prefecture/${pref.slug}`}>{cell}</Link> : cell}
+                        </td>
+                      ))}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </details>
+        </div>
+      )}
+
       {article.howToUse && article.howToUse.length > 0 && (
         <section className="dm-note" id="howto">
           <h2>この数字を、自分の判断にどう使うか</h2>
@@ -434,40 +470,6 @@ export default async function ArticlePage({ params }: { params: { slug: string }
           <Link href={`/dashboard/${relatedDataset.id}`}>
             関連データ「{relatedDataset.title}」のダッシュボードを見る →
           </Link>
-        </div>
-      )}
-
-      {article.table && (
-        <div style={{ marginTop: 32 }}>
-          <h2>{article.table.title}</h2>
-          <details className="dm-ranking-details">
-            <summary>47都道府県すべてを表で見る</summary>
-            <table className="dm-table">
-              <thead>
-                <tr>
-                  {article.table.columns.map((col, i) => (
-                    <th key={i} className={i === 0 ? undefined : "dm-num"}>
-                      {col}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {article.table.rows.map((row, i) => {
-                  const pref = PREFECTURES.find((p) => p.name === row[0]);
-                  return (
-                    <tr key={i}>
-                      {row.map((cell, j) => (
-                        <td key={j} className={j === 0 ? undefined : "dm-num dm-mono"}>
-                          {j === 0 && pref ? <Link href={`/prefecture/${pref.slug}`}>{cell}</Link> : cell}
-                        </td>
-                      ))}
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </details>
         </div>
       )}
 
