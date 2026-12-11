@@ -5,6 +5,7 @@ import { income } from "./income";
 import { birthrate } from "./birthrate";
 import { area } from "./area";
 import { divorce } from "./divorce";
+import { marriage } from "./marriage";
 import { density } from "./density";
 import { hospitalPerCapita } from "./hospitalPerCapita";
 import { homeownership } from "./homeownership";
@@ -97,6 +98,7 @@ export const DATASETS: Record<string, DatasetConfig> = {
   birthrate,
   area,
   divorce,
+  marriage,
   density,
   hospitalPerCapita,
   homeownership,

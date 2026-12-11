@@ -4,6 +4,7 @@ import { howToComparePrefectureData } from "./how-to-compare-prefecture-data";
 import { incomeRankingCaution } from "./income-ranking-caution";
 import { hospitalCountReadingGuide } from "./hospital-count-reading-guide";
 import { divorceRateRegionalGap } from "./divorce-rate-regional-gap";
+import { marriageRateRegionalGap } from "./marriage-rate-regional-gap";
 import { populationDensityMeaning } from "./population-density-meaning";
 import { homeownershipRateGap } from "./homeownership-rate-gap";
 import { childrenRatioAndFuture } from "./children-ratio-and-regional-future";
@@ -120,6 +121,7 @@ export const ARTICLE_LIST: Article[] = [
   incomeRankingCaution,
   hospitalCountReadingGuide,
   divorceRateRegionalGap,
+  marriageRateRegionalGap,
   populationDensityMeaning,
   homeownershipRateGap,
   childrenRatioAndFuture,

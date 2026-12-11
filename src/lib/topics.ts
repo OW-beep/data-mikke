@@ -20,8 +20,8 @@ export const TOPICS: Topic[] = [
   {
     slug: "population",
     title: "人口・社会",
-    short: "人口密度・高齢化・出生率・離婚・治安",
-    lead: "人口や人口密度、高齢化率、出生率、離婚率、犯罪発生率など、都道府県の「人」にまつわる数字を集めたテーマです。人口の大小だけでなく、割合や密度に直して読むと、地域の姿が変わって見えます。",
+    short: "人口密度・高齢化・出生率・婚姻・離婚・治安",
+    lead: "人口や人口密度、高齢化率、出生率、婚姻率、離婚率、犯罪発生率など、都道府県の「人」にまつわる数字を集めたテーマです。人口の大小だけでなく、割合や密度に直して読むと、地域の姿が変わって見えます。",
     findings: [
       "人口密度の1位は東京都6,471.4人/km²で、最下位の北海道の約102倍です（2025年国勢調査）。",
       "出生率は1位の沖縄県1.54と最下位の東京都0.96の差がわずか1.6倍で、47都道府県の差は小さいほうです。",
@@ -36,6 +36,7 @@ export const TOPICS: Topic[] = [
       "aging-ratio-top-prefectures",
       "birthrate-smallest-gap-okinawa-tokyo",
       "divorce-rate-regional-gap",
+      "marriage-rate-regional-gap",
       "homeownership-rate-gap",
       "crime-rate-urban-rural-gap",
       "population-does-not-equal-convenience-per-capita-lesson"
