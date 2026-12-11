@@ -14,7 +14,8 @@ const nextConfig = {
       { source: "/articles/electricity-household-sector-more-precise-view", destination: "/articles/electricity-per-capita-lifestyle-clues", permanent: true },
       { source: "/articles/manufacturing-per-capita-powerhouse", destination: "/articles/manufacturing-three-ways-tokyo-aichi-yamaguchi", permanent: true },
       { source: "/articles/shipment-per-factory-scale-yamaguchi-vs-tokyo", destination: "/articles/manufacturing-three-ways-tokyo-aichi-yamaguchi", permanent: true },
-      { source: "/articles/convenience-store-income-correlation-not-area", destination: "/articles/convenience-store-tokyo-vs-tottori-28-times", permanent: true }
+      { source: "/articles/convenience-store-income-correlation-not-area", destination: "/articles/convenience-store-tokyo-vs-tottori-28-times", permanent: true },
+      { source: "/articles/coffee-price-ranking-miyazaki-highest-kagawa-lowest", destination: "/articles/food-price-hike-september-2026-cost-index-gap", permanent: true }
     ];
   },
   // /api/[dataset] はリクエスト時に data/normalized/*.json を読むため、

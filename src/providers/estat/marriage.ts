@@ -95,13 +95,16 @@ export function pickMarriageRateClass(axisId: string, classNames: string[]): str
 }
 
 /**
- * 婚姻率（人口千対）の妥当範囲チェック。都道府県の婚姻率は 2.5〜5.7‰ 程度で、
- * 件数系列（数千〜数万）が混ざると即座に範囲外になる。
+ * 婚姻率（人口千対）の妥当範囲チェック。近年の都道府県の婚姻率は 2.5〜5.7‰ 程度だが、
+ * e-Stat表は1935年からの年次を返すため、戦後直後など歴史的な年は10‰を超える
+ * （北海道1947年=10.7、1960年=10.1、1970年=10.0。いずれも公表値）。
+ * 上限は歴史的な最大値（約12‰）に余裕を持たせて15とし、件数系列（数千〜数万）が
+ * 混ざった場合だけを範囲外として検出する。
  * 範囲外の値があれば例外を投げる（fetch側でモックへフォールバックし、
  * 本番syncではモック検知でビルドが失敗する）。
  */
 export function validateMarriageRates(points: DataPoint[]): void {
-  const bad = points.filter((p) => !(p.value > 0 && p.value < 10));
+  const bad = points.filter((p) => !(p.value > 0 && p.value < 15));
   if (bad.length > 0) {
     const sample = bad
       .slice(0, 3)
