@@ -14,7 +14,7 @@ dataNote:
 "離婚率のデータは2021〜2024年です。値は、厚生労働省「人口動態統計」が公表する離婚率（人口千人あたり、分母は日本人人口）です。なお、2026年12月6日以前の版では離婚件数を総人口で割って計算していたため、公表値よりやや低めの値になっていました。最新の離婚率は、厚生労働省「人口動態統計」で確認できます。",
 relatedDataset: "divorce",
 embedRanking: "divorce",
-relatedArticles: ["population-ranking-how-to-read", "children-ratio-and-regional-future", "homeownership-rate-gap"],
+relatedArticles: ["population-ranking-how-to-read", "homeownership-rate-gap"],
 operatorNote: [
 "婚姻や離婚の統計は、数字の背景を、特に慎重に考える必要があると思います。婚姻件数が少ないからといって、結婚を望む人が少ないとは限りません。進学や就職で、若い世代が地域外へ移動している可能性もあります。また、離婚件数だけを見ても、世帯の経済状況や子どもの生活環境など、実際に何が起きているのかまでは分かりません。",
 "相関が見つかっても、それが原因だとは限りません。持ち家比率と離婚率に負の相関が見られても、データだけでは因果関係までは確かめられません。数字で分かったことと、まだ分かっていないことを、分けて考えたいと思っています。"

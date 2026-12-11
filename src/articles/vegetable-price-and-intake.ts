@@ -7,11 +7,12 @@ export const vegetablePriceAndIntake: Article = {
     "「生活費」カテゴリの野菜価格と、「健康」カテゴリの野菜摂取量。異なる省庁の2つの統計を都道府県単位で突き合わせてみると、ゆるやかだが確かにつながりのある結果が出ました。",
   publishedAt: "2026-09-13",
   seoTitle: "野菜が安い県ほどよく食べる？相関は-0.34｜最多は福島県326.6g",
+  metaDescription:
+    "野菜が安い県ほどよく食べる？価格と摂取量の相関は-0.34、摂取量最多は福島県326.6g。異なる省庁の2つの統計を突き合わせて検証しました。",
   relatedDataset: "vegetableIntake",
   relatedArticles: [
     "salt-intake-tohoku-concentration",
-    "health-score-explained",
-    "steps-income-urbanization-link"
+    "health-score-explained"
   ],
   affiliateKeyword: "産直野菜 定期便",
   affiliateNote:

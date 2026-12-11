@@ -70,7 +70,7 @@ export default function MethodologyPage() {
         相関係数rは「同時に動く傾向」の強さを示すだけで、原因と結果の関係は示しません。rを2乗した決定係数（r²）は、一方の違いでもう一方の違いの何%くらいが説明できるかの目安になります。たとえば県民所得と平均寿命（男性）の相関はr=0.24で、r²は約6%です。つまり所得の違いでは、寿命の違いのほとんどは説明できません（
         <Link href="/articles/income-life-expectancy-weak-correlation-shiga-nara">所得と平均寿命の記事</Link>
         ）。逆に、家庭部門の1人あたり電力消費量と製造品出荷額（人口あたり）の相関はr=-0.077とほぼ無相関で、2つは独立した指標だと読めます（
-        <Link href="/articles/electricity-household-sector-more-precise-view">家庭部門の電力消費の記事</Link>
+        <Link href="/articles/electricity-per-capita-lifestyle-clues">家庭部門の電力消費の記事</Link>
         ）。「相関が見つからなかった」という結果も、当サイトでは隠さずに載せています。
       </p>
 

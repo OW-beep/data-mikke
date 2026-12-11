@@ -68,8 +68,7 @@ export const childrenRatioRankingOkinawaTop: Article = {
   relatedArticles: [
     "aging-ratio-top-prefectures",
     "birthrate-smallest-gap-okinawa-tokyo",
-    "population-density-ranking-all-47-prefectures-2020",
-    "children-ratio-and-regional-future"
+    "population-density-ranking-all-47-prefectures-2020"
   ],
   analysisNote: [
     "1位の沖縄県（15.30%）と2位の佐賀県（12.50%）の差は、2.80ポイントです。2位から10位まで（佐賀県12.50%〜福井県11.52%）は、0.98ポイントの範囲に9県が並んでいます。1位だけが大きく抜け出しているかたちです。",

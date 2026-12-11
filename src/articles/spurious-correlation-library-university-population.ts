@@ -8,6 +8,8 @@ export const spuriousCorrelationLibraryUniversity: Article = {
   publishedAt: "2026-07-16",
   dataNote: "図書館数のデータは2011年、大学数のデータは2014年のものです。その後、どちらの数も変わっている可能性があります。最新の数字は、文部科学省の統計で確認できます。",
   seoTitle: "図書館数と大学数の相関0.925｜人口で割るとほぼゼロになる",
+  metaDescription:
+    "図書館数と大学数の相関係数は0.925。しかし人口で割るとほぼゼロに。「人口の大きさ」という共通原因が生む見せかけの相関を実データで確認します。",
   faq: [
     { q: "図書館数と大学数の相関係数は、どれくらいですか？", a: "件数同士で相関係数を求めるとr=0.925という、非常に強い正の相関になります。「図書館が多い県は大学も多い」という関係が成り立っているように見えます。" },
     { q: "人口の影響を取り除くと、どうなりますか？", a: "図書館数・大学数の両方を人口10万人あたりの値に変換してから計算し直すと、相関係数はr=-0.009と、ほぼ完全にゼロに近い値になりました。" },
@@ -22,9 +24,7 @@ export const spuriousCorrelationLibraryUniversity: Article = {
   },
   relatedArticles: [
     "population-density-correlates-income-crime-homeownership",
-    "coefficient-of-variation-regional-disparity-ranking",
-    "correlation-not-found-is-also-a-discovery",
-    "milk-production-area-correlation-hokkaido-outlier"
+    "correlation-not-found-is-also-a-discovery"
   ],
   analysisNote: [
     "「図書館数」と「大学数」の相関係数は+0.93で、決定係数（r²）は約0.86です。つまり、一方の違いでもう一方の違いの約86%を説明できる、比較的はっきりした関係です。",

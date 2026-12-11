@@ -100,7 +100,7 @@ export default function GlossaryPage() {
                   関連記事：
                   {t.articles
                     .map((s) => getArticle(s))
-                    .filter((a): a is NonNullable<typeof a> => !!a)
+                    .filter((a): a is NonNullable<typeof a> => !!a && !a.noindex)
                     .map((a, i) => (
                       <span key={a.slug}>
                         {i > 0 && " ／ "}

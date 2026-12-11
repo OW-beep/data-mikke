@@ -96,6 +96,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/map">地図</Link>
               <Link href="/tools/kurashi">くらしツール</Link>
               <Link href="/analysis">分析</Link>
+              <Link href="/tools/correlation">相関ツール</Link>
               <Link href="/datasets">データ一覧</Link>
               <Link href="/search" aria-label="サイト内検索">
                 検索
@@ -107,6 +108,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <footer className="dm-footer">
           <div className="dm-footer-inner">
             <nav className="dm-footer-nav">
+              <Link href="/tools/correlation">相関ツール</Link>
               <Link href="/topics">テーマ別ガイド</Link>
               <Link href="/glossary">統計用語集</Link>
               <Link href="/sitemap">サイトマップ</Link>
@@ -117,6 +119,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/methodology">データの扱い方</Link>
               <Link href="/terms">利用規約</Link>
               <Link href="/updates">更新履歴</Link>
+              <Link href="/feed.xml">RSS</Link>
               <Link href="/privacy">プライバシーポリシー</Link>
               <Link href="/contact">お問い合わせ</Link>
             </nav>

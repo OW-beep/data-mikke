@@ -11,7 +11,6 @@ export const relocationChildrenMedicalAccessChecklist: Article = {
   metaDescription:
     "引っ越し先で、子どもが急に体調を崩したときの受診先を事前に調べる手順。小児科の診療時間、休日・夜間の受け皿、全国共通の電話相談#8000、行き方の確認ポイントを解説します。",
   relatedArticles: [
-    "hospital-per-capita-ranking",
     "doctor-count-west-high-east-low-mystery",
     "hospital-count-reading-guide",
     "relocation-compare-two-prefectures-3-steps"

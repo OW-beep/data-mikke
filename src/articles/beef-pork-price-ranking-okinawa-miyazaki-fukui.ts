@@ -20,7 +20,6 @@ export const beefPorkPriceRankingOkinawaMiyazakiFukui: Article = {
   },
   relatedArticles: [
     "ramen-price-ranking-okinawa-highest-miyagi-lowest",
-    "coffee-price-ranking-miyazaki-highest-kagawa-lowest",
     "food-price-hike-september-2026-cost-index-gap",
     "how-to-compare-prefecture-data",
     "bread-egg-milk-price-okinawa-akita"

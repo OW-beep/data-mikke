@@ -8,6 +8,8 @@ export const densityCorrelatesEverything: Article = {
   publishedAt: "2026-07-17",
   updatedAt: "2026-12-06",
   seoTitle: "人口密度は所得・犯罪率・持ち家比率と同時に相関する万能変数",
+  metaDescription:
+    "人口密度は所得・犯罪率・持ち家比率と同時に相関します。密度そのものの力ではなく、「都市化」という1つの現象の裏表であることを実データで確認します。",
   faq: [
     { q: "人口密度は、所得・犯罪率・持ち家比率とどれくらい相関しますか？", a: "県民所得とはr=0.654、犯罪発生件数（人口千人あたり）とはr=0.528、持ち家比率とはr=-0.589です。" },
     { q: "人口密度が高いと、犯罪も増えるのですか？", a: "相関はありますが、人口密度そのものに犯罪を誘発する特別な力があるわけではありません。昼間人口の流入や窃盗犯の増加など、都市化という共通の背景が影響していると考えられます。" },
@@ -23,8 +25,7 @@ export const densityCorrelatesEverything: Article = {
     "spurious-correlation-library-university-population",
     "population-density-meaning",
     "car-ownership-tokyo-lowest-rural-highest",
-    "park-area-tokyo-last-hokkaido-first",
-    "forest-rate-crime-rate-correlation"
+    "park-area-tokyo-last-hokkaido-first"
   ],
   worries: [
     "人口密度は、なぜ所得や犯罪とも関係するの？",

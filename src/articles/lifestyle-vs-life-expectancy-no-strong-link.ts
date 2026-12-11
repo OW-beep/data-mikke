@@ -22,7 +22,6 @@ export const lifestyleVsLifeExpectancyNoStrongLink: Article = {
   relatedArticles: [
     "life-expectancy-more-doctors-does-not-mean-longer-life",
     "salt-intake-tohoku-concentration",
-    "steps-income-urbanization-link",
     "health-score-explained",
     "correlation-not-found-is-also-a-discovery"
   ],

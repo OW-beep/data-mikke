@@ -6,7 +6,12 @@ export const rentAffordabilityRegressionResidualRanking: Article = {
   excerpt:
     "県民所得と人口密度の2つだけで、家賃のばらつきの69%は説明できてしまいます。ではその式が外れる県はどこか——実際の家賃と、式が予測する家賃の差（残差）を計算すると、愛知県は「所得の割に家賃が安い」の代表格、京都府は逆に「式では説明できないほど家賃が高い」唯一の県として浮かび上がりました。",
   publishedAt: "2026-08-21",
+  updatedAt: "2026-12-12",
+  dataNote:
+    "家賃は総務省統計局「小売物価統計調査」（2022年）、県民所得は内閣府「県民経済計算」（2022年度）のデータです。人口密度は当サイトの独自算出（人口÷面積）で、年が異なる指標を組み合わせた分析のため、読み取りには注意が必要です。",
   seoTitle: "家賃は所得と人口密度で69%説明できる｜割安は愛知県、割高は京都府",
+  metaDescription:
+    "家賃のばらつきの69%は県民所得と人口密度で説明できます。式から外れる県は、割安な愛知県と、説明できないほど割高な京都府でした。",
   faq: [
     { q: "家賃のばらつきは、所得と人口密度でどれくらい説明できますか？", a: "この2指標だけで、家賃のばらつきの69.2%を説明できました。逆に言えば、残りの30.8%は所得でも人口密度でも説明がつかない部分です。" },
     { q: "「所得の割に家賃が安い」県は、どこですか？", a: "群馬県・香川県・愛知県・福井県・三重県が残差マイナス側の上位に並びました。特に愛知県は、県民所得が全国トップクラスでありながら家賃は予測値より800円以上安くなっています。" },
@@ -21,7 +26,6 @@ export const rentAffordabilityRegressionResidualRanking: Article = {
       "多くの県はこの散布図上でおおむね右肩上がりの帯の中に収まりますが、京都府はその帯から明らかに上に外れた位置にあり、愛知県・群馬県は帯の下側（所得の割に家賃が低い側）に位置しています。"
   },
   relatedArticles: [
-    "rent-density-income-tradeoff-tokyo-premium",
     "population-density-correlates-income-crime-homeownership",
     "savings-income-gap-aichi-beats-tokyo",
     "prefecture-archetypes-pca-clustering-analysis",

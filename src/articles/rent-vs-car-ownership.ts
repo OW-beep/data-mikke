@@ -10,7 +10,7 @@ export const rentVsCarOwnership: Article = {
   metaDescription:
     "家賃と自動車所有数の相関係数は-0.80。当サイトが扱う指標の組み合わせの中でも、群を抜いて強い関係でした。住居費と移動費のトレードオフを数字で見ます。",
   relatedDataset: "rent",
-  relatedArticles: ["barber-fee-ranking-kagawa-highest-okinawa-lowest", "coffee-price-ranking-miyazaki-highest-kagawa-lowest", "gasoline-price-ranking-2026-tax-cut"],
+  relatedArticles: ["barber-fee-ranking-kagawa-highest-okinawa-lowest", "gasoline-price-ranking-2026-tax-cut"],
   analysisNote: [
     "「家賃（1ヶ月・1坪あたり）」と「自動車所有数量（1千世帯あたり）」の相関係数は-0.80で、決定係数（r²）は約0.63です。つまり、一方の違いでもう一方の違いの約63%を説明できる、比較的はっきりした関係です。",
     "どの県が相関に最も影響しているかを調べるため、1県ずつ除いて計算し直したところ、最も影響が大きかったのは東京都で、除くと相関係数は-0.80から-0.76に変わりました。1県を除いても大きくは変わらず、結果は特定の県に頼っていない、比較的安定した関係です。"

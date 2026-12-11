@@ -13,7 +13,6 @@ export const agingRatioTopPrefectures: Article = {
   relatedDataset: "agingRatio",
   embedRanking: "agingRatio",
   relatedArticles: [
-    "children-ratio-and-regional-future",
     "prefecture-livability-ranking-five-metrics",
     "life-expectancy-more-doctors-does-not-mean-longer-life",
     "lesson-to-my-past-self-just-ship-it",

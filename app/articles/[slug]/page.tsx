@@ -84,7 +84,7 @@ export default async function ArticlePage({ params }: { params: { slug: string }
 
   const relatedArticles = (article.relatedArticles ?? [])
     .map((slug) => getArticle(slug))
-    .filter((a): a is NonNullable<typeof a> => Boolean(a));
+    .filter((a): a is NonNullable<typeof a> => !!a && !a.noindex);
 
   const rakutenItems = article.affiliateKeyword
     ? await searchRakutenItems(article.affiliateKeyword)
@@ -367,6 +367,18 @@ export default async function ArticlePage({ params }: { params: { slug: string }
         </p>
       </section>
 
+      <section className="dm-source-box" aria-label="この記事を書いた人">
+        <h2>この記事を書いた人</h2>
+        <p>
+          <strong>
+            <Link href="/about">{SITE.operatorName}</Link>
+          </strong>
+          （元地方公務員・データサイエンティスト）。{OPERATOR_BIO}
+          数字の扱い方は<Link href="/editorial-policy">編集方針</Link>に、経歴の詳細は
+          <Link href="/about">運営者情報</Link>にまとめています。
+        </p>
+      </section>
+
       {articleTerms.length > 0 && (
         <section className="dm-source-box" aria-label="この記事に出てくる用語">
           <h2>この記事に出てくる用語</h2>
@@ -416,6 +428,12 @@ export default async function ArticlePage({ params }: { params: { slug: string }
               {article.embedScatter?.note && <> {article.embedScatter.note}</>}
             </p>
           )}
+          <p style={{ marginTop: 12 }}>
+            <Link href="/tools/correlation">
+              この2指標（{scatterDatasetA.title} × {scatterDatasetB.title}）を、相関ツールで自分でも試す →
+            </Link>
+            （2つの指標を自由に選んで、散布図と相関係数・偏差値をその場で計算できます）
+          </p>
         </div>
       )}
 
@@ -497,6 +515,7 @@ export default async function ArticlePage({ params }: { params: { slug: string }
         <div className="dm-cta-links">
           {relatedDataset && <Link href={`/ranking/${relatedDataset.id}`}>全47都道府県のランキングを見る →</Link>}
           <Link href="/compare">気になる2つの都道府県を比較する →</Link>
+          <Link href="/tools/correlation">2つの指標の相関を自分で試す →</Link>
           <Link href="/analysis">相関・変動係数を分析する →</Link>
         </div>
       </div>

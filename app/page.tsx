@@ -5,10 +5,11 @@ import { getCategoryColor, getCategoryEmoji } from "@/lib/categoryColors";
 import { OperatorStrip } from "@/components/OperatorStrip";
 import { TOPICS } from "@/lib/topics";
 import { WORRIES } from "@/lib/worries";
+import { UPDATES } from "@/lib/updates";
 
 export default function HomePage() {
-  const latestArticles = ARTICLE_LIST.slice(0, 8);
-  const featuredArticles = ARTICLE_LIST.filter((a) => a.featured).slice(0, 4);
+  const latestArticles = ARTICLE_LIST.filter((a) => !a.noindex).slice(0, 8);
+  const featuredArticles = ARTICLE_LIST.filter((a) => a.featured && !a.noindex).slice(0, 4);
 
   const categories = Array.from(new Set(DATASET_LIST.map((d) => d.category))).map((category) => ({
     category,
@@ -113,6 +114,44 @@ export default function HomePage() {
         <p className="dm-doc-updated" style={{ marginTop: 8 }}>
           ※ アクセス解析データではなく、当サイトが選んだおすすめ記事です。
         </p>
+      </div>
+
+      <hr className="dm-divider" />
+
+      <h2 style={{ marginTop: 32 }}>自分で試せる分析ツール</h2>
+      <p className="dm-doc-updated" style={{ marginTop: 4 }}>
+        当サイトのデータを使って、その場で計算できる独自ツールです。出典・年つきの数字で、思い込みを確かめられます。
+      </p>
+      <div className="dm-usecase-grid" style={{ marginTop: 12 }}>
+        <Link href="/tools/correlation" className="dm-usecase-card">
+          <p className="dm-usecase-title">相関ツール</p>
+          <p className="dm-usecase-desc">2つの指標を自由に選んで、47都道府県の散布図・相関係数・偏差値をその場で計算</p>
+        </Link>
+        <Link href="/compare" className="dm-usecase-card">
+          <p className="dm-usecase-title">都道府県くらべ</p>
+          <p className="dm-usecase-desc">気になる2つの都道府県を、全指標で横並びに比較</p>
+        </Link>
+        <Link href="/tools/kurashi" className="dm-usecase-card">
+          <p className="dm-usecase-title">くらしツール</p>
+          <p className="dm-usecase-desc">家賃・電気代などの生活費から、暮らしの数字を試算</p>
+        </Link>
+      </div>
+
+      <h2 style={{ marginTop: 32 }}>最近の更新</h2>
+      <div className="dm-article-list">
+        {UPDATES.slice(0, 3).map((u, i) => (
+          <div key={`${u.date}-${i}`} className="dm-article-item">
+            <div className="dm-article-meta">{u.date}</div>
+            <p className="dm-article-excerpt">
+              {u.note.length > 140 ? `${u.note.slice(0, 140)}…` : u.note}
+            </p>
+          </div>
+        ))}
+      </div>
+      <div className="dm-back-link">
+        <Link href="/updates">更新履歴をすべて見る →</Link>
+        {" ／ "}
+        <Link href="/feed.xml">RSSで新着を受け取る →</Link>
       </div>
 
       <hr className="dm-divider" />

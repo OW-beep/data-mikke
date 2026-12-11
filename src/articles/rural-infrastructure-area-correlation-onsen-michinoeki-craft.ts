@@ -6,7 +6,12 @@ export const ruralInfrastructureAreaCorrelation: Article = {
   excerpt:
     "道の駅の数は面積との相関係数がr=0.90という強い相関を示しました。温泉地数も同様に面積と強く連動します。ところが伝統的工芸品の指定数は、面積とはほとんど関係がありませんでした。",
   publishedAt: "2026-08-06",
+  updatedAt: "2026-12-12",
+  dataNote:
+    "道の駅の数は国土交通省道路局「道の駅一覧」（2024年8月7日現在）、温泉地数は環境省「令和4年度温泉利用状況」（令和5年3月末現在）、伝統的工芸品の指定数は経済産業省指定データ（一般財団法人伝統的工芸品産業振興協会集計、2025年10月27日現在）、面積は国土地理院「全国都道府県市区町村別面積調」によるものです。年が異なる指標同士の相関のため、読み取りには注意が必要です。",
   seoTitle: "道の駅は面積と相関0.90｜伝統的工芸品は面積とほぼ無関係",
+  metaDescription:
+    "道の駅の数は面積と相関0.90、温泉地数も面積に連動。ところが伝統的工芸品の指定数は面積とほぼ無関係でした。3つの「地域資源」の違いを比べます。",
   faq: [
     { q: "道の駅の数と面積の関係は、どうなっていますか？", a: "相関係数はr=0.902と、当サイトで扱ってきた指標の中でもかなり強い部類に入ります。北海道を除いて計算し直してもr=0.751と、強い相関を保ちました。" },
     { q: "温泉地の数も、面積と関係がありますか？", a: "はい。温泉地の数と面積の相関はr=0.711と強く、道の駅と温泉地そのものの相関もr=0.776です。北海道を除いても温泉地はr=0.781と、強い相関を保ちました。" },
@@ -25,7 +30,6 @@ export const ruralInfrastructureAreaCorrelation: Article = {
     "traditional-crafts-tokyo-niigata-kyoto",
     "area-hokkaido-44-times-kagawa",
     "convenience-store-tokyo-vs-tottori-28-times",
-    "milk-production-area-correlation-hokkaido-outlier",
     "prefecture-archetypes-pca-clustering-analysis"
   ],
   analysisNote: [

@@ -7,6 +7,8 @@ export const temperatureOkinawaHokkaidoGap: Article = {
     "都道府県庁所在地の年平均気温は沖縄県23.7℃、北海道10.2℃と13.5℃もの開きがあります。この差は暮らしに影響しても、寿命や所得には表れませんでした。",
   publishedAt: "2026-07-31",
   seoTitle: "沖縄と北海道の気温差は13.5℃｜寿命・所得とはほぼ無関係",
+  metaDescription:
+    "年平均気温は沖縄県23.7℃、北海道10.2℃で差は13.5℃。この大きな気候差は、寿命や所得にはほとんど表れませんでした。",
   relatedDataset: "temperature",
   embedRanking: "temperature",
   relatedArticles: [

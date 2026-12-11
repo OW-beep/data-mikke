@@ -6,6 +6,7 @@ import { PREFECTURES, findPrefectureBySlug } from "@/lib/prefectures";
 import { COMPOSITE_METRICS, compositeComment } from "@/lib/composite";
 import { median, mean, standardDeviation, deviationValue } from "@/lib/stats";
 import { buildPrefectureGuide, type GuideDatum } from "@/lib/prefectureGuide";
+import { PREFECTURE_NOTES } from "@/lib/prefectureNotes";
 import { TrendChart } from "@/components/TrendChart";
 import { searchRakutenItems } from "@/lib/rakuten";
 import { RakutenProductCard } from "@/components/RakutenProductCard";
@@ -191,6 +192,19 @@ export default async function PrefecturePage({ params }: { params: { pref: strin
           が全国で最も高い順位にあるのは「{bestRow.dataset.title}」（全国{bestRow.rank!}位）、
           逆に最も低い順位にあるのは「{worstRow.dataset.title}」（全国{worstRow.rank!}位）です。
         </p>
+      )}
+
+      {PREFECTURE_NOTES[prefecture.slug] && (
+        <section style={{ marginTop: 24 }} aria-label="この県の数字の読みどころ">
+          <h2>{prefecture.name}の数字の読みどころ</h2>
+          {PREFECTURE_NOTES[prefecture.slug].map((p, i) => (
+            <p key={i}>{p}</p>
+          ))}
+          <p className="dm-doc-updated">
+            ※ 運営者がこの県向けに書いた解説です。数値の参照年は文中に明記しています。
+            指標ごとの最新年は、下の表の「年」欄で確認できます。
+          </p>
+        </section>
       )}
 
       {compositeTotal > 0 && (

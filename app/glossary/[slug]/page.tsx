@@ -33,7 +33,7 @@ export default function GlossaryTermPage({ params }: { params: { slug: string } 
     url: `${SITE.url}/glossary/${term.slug}`
   };
   const related = term.related.map((r) => getTerm(r)).filter((x): x is NonNullable<typeof x> => !!x);
-  const articles = term.articles.map((s) => getArticle(s)).filter((a): a is NonNullable<typeof a> => !!a);
+  const articles = term.articles.map((s) => getArticle(s)).filter((a): a is NonNullable<typeof a> => !!a && !a.noindex);
 
   return (
     <div className="dm-doc">

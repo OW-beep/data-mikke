@@ -17,7 +17,6 @@ export const correlationNotFoundIsAlsoADiscovery: Article = {
     "データ分析は「正解を当てること」ではなく、新しい気づきを得ることです。小さな疑問をデータで確かめてみると、予想と違う結果になることも、それ自体が発見です。",
   relatedArticles: [
     "spurious-correlation-library-university-population",
-    "forest-rate-crime-rate-correlation",
     "why-i-built-data-mikke-former-civil-servant"
   ],
   operatorNote: [

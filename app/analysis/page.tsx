@@ -191,8 +191,6 @@ export default async function AnalysisPage() {
 
       <p className="dm-back-link">
         より詳しい解説は
-        <Link href="/articles/coefficient-of-variation-regional-disparity-ranking"> こちらの記事</Link>
-        や
         <Link href="/articles/spurious-correlation-library-university-population"> こちらの記事</Link>
         も参考にしてください。
       </p>

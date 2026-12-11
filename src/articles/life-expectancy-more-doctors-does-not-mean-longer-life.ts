@@ -21,7 +21,6 @@ export const lifeExpectancyDoctorMyth: Article = {
   relatedArticles: [
     "doctor-count-west-high-east-low-mystery",
     "prefecture-composite-score-explained",
-    "life-expectancy-gender-gap-okinawa-vs-aichi",
     "income-life-expectancy-weak-correlation-shiga-nara",
     "lifestyle-vs-life-expectancy-no-strong-link"
   ],

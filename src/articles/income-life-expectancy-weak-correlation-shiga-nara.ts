@@ -20,8 +20,7 @@ export const incomeLifeExpectancyWeakCorrelation: Article = {
   },
   relatedArticles: [
     "salary-vs-income-nara-commuter-effect",
-    "life-expectancy-more-doctors-does-not-mean-longer-life",
-    "life-expectancy-gender-gap-okinawa-vs-aichi"
+    "life-expectancy-more-doctors-does-not-mean-longer-life"
   ],
   worries: [
     "お金持ちの県ほど、長生きできるの？",

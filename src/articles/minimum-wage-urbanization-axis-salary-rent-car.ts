@@ -24,7 +24,6 @@ export const minimumWageUrbanizationAxisSalaryRentCar: Article = {
   relatedArticles: [
     "minimum-wage-real-value-ranking",
     "rent-vs-car-ownership",
-    "steps-income-urbanization-link",
     "crime-rate-urban-rural-gap",
     "prefecture-archetypes-pca-clustering-analysis"
   ],

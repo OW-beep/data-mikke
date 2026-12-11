@@ -17,7 +17,7 @@ export default function ArticlesIndexPage() {
       </p>
 
       <div className="dm-article-list">
-        {ARTICLE_LIST.map((article) => (
+        {ARTICLE_LIST.filter((a) => !a.noindex).map((article) => (
           <div key={article.slug} className="dm-article-item">
             <div className="dm-article-meta">{article.publishedAt}</div>
             <h3>

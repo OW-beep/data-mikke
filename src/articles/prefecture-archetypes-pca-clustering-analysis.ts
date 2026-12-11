@@ -8,6 +8,8 @@ export const prefectureArchetypesPcaClusteringAnalysis: Article = {
   publishedAt: "2026-08-19",
   updatedAt: "2026-12-06",
   seoTitle: "都道府県は県境で分かれていない｜20指標の主成分分析で本当の仲間が判明",
+  metaDescription:
+    "20指標を主成分分析すると、大阪府は京都府より埼玉県・千葉県に近く、東京都は単独クラスタに。地理的な近さと統計的な近さは一致しません。",
   faq: [
     { q: "主成分分析では、どんな指標を使いましたか？", a: "県民所得・平均年収・貯蓄額・家賃・人口密度・医師数・看護師数・平均寿命・犯罪率・交通事故死者率・森林率・持ち家率・喫茶店密度・温泉地密度・道の駅密度・伝統的工芸品密度・大学数・製造品出荷額・気温・日照時間という20の指標です。" },
     { q: "第1主成分は何を表していますか？", a: "全体のばらつきの31.9%を説明する「都市集積度」の軸で、「都市度指数」として指数化されています。東京都が突き抜けて高く（+10.47）、大阪府（+5.10）、神奈川県（+4.90）、愛知県（+4.31）が続きます。" },
@@ -23,7 +25,6 @@ export const prefectureArchetypesPcaClusteringAnalysis: Article = {
   },
   relatedArticles: [
     "prefecture-composite-score-explained",
-    "coefficient-of-variation-regional-disparity-ranking",
     "population-density-correlates-income-crime-homeownership",
     "doctor-count-west-high-east-low-mystery",
     "why-i-built-data-mikke-former-civil-servant"
